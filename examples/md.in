@@ -1,0 +1,9 @@
+temperature 1.0
+friction 2.0
+tstep 0.005
+dimension 2
+nstep 40000
+ipos -1.0 0.0
+idum 47
+plumed well.dat
+periodic false
