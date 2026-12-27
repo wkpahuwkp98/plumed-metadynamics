@@ -317,7 +317,7 @@ G(s;s_1)=w\exp\left[-\frac{(s-s_1)^2}{2\sigma^2}\right].
 每隔 $`\tau_G`$ 沉积一次，在时刻 $t$，所有已沉积的高斯之和为
 
 ```math
-V(\mathbf s,t)=\sum_{t_k<t}w_k
+V(\mathbf s,t)=\sum_{t_k\lt t}w_k
 \exp\left[-\frac12\sum_{\alpha=1}^d
 \frac{(s_\alpha-s_\alpha(t_k))^2}{\sigma_\alpha^2}\right].
 \qquad\text{(20)}
