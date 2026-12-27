@@ -80,7 +80,7 @@
 
 ```math
 m_i\ddot{\mathbf R}_i=\mathbf f_i=-\frac{\partial U}{\partial\mathbf R_i}.
-\tag{1}
+\qquad\text{(1)}
 ```
 
 在一个方向上，令 $U(x)=kx^2/2$，有 $f=-kx$。原子在正半轴上受到指向负半轴的力，越偏离原点回复力越大。MD 就是根据一系列这样的力更新位置和速度。以 velocity Verlet 为例，
@@ -91,14 +91,14 @@ v_{n+1/2}&=v_n+\frac{\Delta t}{2m}f_n,\\[2pt]
 x_{n+1}&=x_n+v_{n+1/2}\Delta t,\\[2pt]
 v_{n+1}&=v_{n+1/2}+\frac{\Delta t}{2m}f_{n+1}.
 \end{aligned}
-\tag{2}
+\qquad\text{(2)}
 ```
 
 大部分时候，体系在势阱中振动。我们感兴趣的事件可能只发生在极少数几个时间步中。先粗略估计需要等待多久。假设某过程服从单一的活化模型，尝试频率为 $\nu$，有
 
 ```math
 k\simeq\nu\exp(-\beta\Delta F^\ddagger),\qquad \langle t_{\rm wait}\rangle=1/k.
-\tag{3}
+\qquad\text{(3)}
 ```
 
 > **举例**
@@ -116,7 +116,7 @@ k\simeq\nu\exp(-\beta\Delta F^\ddagger),\qquad \langle t_{\rm wait}\rangle=1/k.
 ```math
 \rho(\mathbf R,\mathbf p)=\frac{e^{-\beta H(\mathbf R,\mathbf p)}}{Z},\quad
 Z=\int d\mathbf R\,d\mathbf p\,e^{-\beta H(\mathbf R,\mathbf p)}.
-\tag{4}
+\qquad\text{(4)}
 ```
 
 > **说明**　配分函数 $Z$ 起什么作用？假设只有三个状态，未经归一化的权重依次为 1、2 和 7。把它们相加得到 10，再分别除以 10，就得到 0.1、0.2 和 0.7。连续情形下把求和换成积分即可。
@@ -130,7 +130,7 @@ Z=\int d\mathbf R\,d\mathbf p\,e^{-\beta H(\mathbf R,\mathbf p)}.
 {\int e^{-\beta U}d\mathbf R\int e^{-\beta K}d\mathbf p}\\[2pt]
 &=\frac{e^{-\beta U(\mathbf R)}}{\int e^{-\beta U}d\mathbf R}.
 \end{aligned}
-\tag{5}
+\qquad\text{(5)}
 ```
 
 我们通常只有一条轨迹。用轨迹代替系综平均，需要动力学能正确采样目标分布，而且给定时间内访问了对观测量重要的区域。
@@ -138,7 +138,7 @@ Z=\int d\mathbf R\,d\mathbf p\,e^{-\beta H(\mathbf R,\mathbf p)}.
 ```math
 \langle A\rangle=\int A(\mathbf R)\rho(\mathbf R)d\mathbf R
 \simeq\frac1M\sum_{i=1}^{M}A(\mathbf R_i).
-\tag{6}
+\qquad\text{(6)}
 ```
 
 例如关注 Pb 的平均配位数，十个等间隔构型中有四个五配位，六个六配位，平均值为 5.6。任何一帧都不必真的有 5.6 个近邻。若这十帧来自同一次持续几百飞秒的热振动，十次观测也不等于十次独立实验。
@@ -151,14 +151,14 @@ Z=\int d\mathbf R\,d\mathbf p\,e^{-\beta H(\mathbf R,\mathbf p)}.
 
 ```math
 s(\mathbf R)=\lVert\mathbf R_i-\mathbf R_j\rVert .
-\tag{7}
+\qquad\text{(7)}
 ```
 
 许多不同的构型会给出相同的距离。把它们的概率全部加起来，就得到 $s$ 的分布。常见写法为
 
 ```math
 P(z)=\int d\mathbf R\,\rho(\mathbf R)\,\delta[z-s(\mathbf R)].
-\tag{8}
+\qquad\text{(8)}
 ```
 
 > **δ 函数怎么理解**
@@ -170,7 +170,7 @@ P(z)=\int d\mathbf R\,\rho(\mathbf R)\,\delta[z-s(\mathbf R)].
 ```math
 F(z)=-k_{\mathrm B}T\ln[P(z)/P_*],\quad
 F(z_2)-F(z_1)=-k_{\mathrm B}T\ln\frac{P(z_2)}{P(z_1)} .
-\tag{9}
+\qquad\text{(9)}
 ```
 
 $`P_*`$ 与概率密度具有相同的量纲，选最大密度作为参考，就会令最低点为零。在 300 K 下，相同宽度的两个格子各有 500 和 50 帧，后者比前者高 $`k_{\mathrm B}T\ln10=0.0595`$ eV。这个计算暂时只适用于无偏且具有代表性的采样。
@@ -182,7 +182,7 @@ $`P_*`$ 与概率密度具有相同的量纲，选最大密度作为参考，就
 ```math
 \frac{Z_B}{Z_A}=100e^{-0.08/(k_{\mathrm B}T)},\quad
 F_B-F_A=0.08-k_{\mathrm B}T\ln100 .
-\tag{10}
+\qquad\text{(10)}
 ```
 
 300 K 时结果约 −0.039 eV。B 中每个构型能量都高于 A，B 的总概率却更大。这正是构型数对自由能的贡献。FA 分子可以朝多少种方向、相邻八面体能否同时转动，都会影响这一项。已经从充分采样的全原子分布得到自由能后，直接再加一次同一批自由度的熵会重复计数。
@@ -194,7 +194,7 @@ F_B-F_A=0.08-k_{\mathrm B}T\ln100 .
 ```math
 P_u(u)du=P_s(s)|ds|,\qquad
 F_u(g(s))=F_s(s)+k_{\mathrm B}T\ln|g'(s)|+C .
-\tag{11}
+\qquad\text{(11)}
 ```
 
 式中按正区间宽度理解微分。若 $u=2s$，额外项是常数。若 $u=s^2$ 且 $s\gt 0$，从 2 到 4 的额外差值为 $`k_{\mathrm B}T\ln2`$。变换前后原子并没有动。
@@ -213,7 +213,7 @@ F_u(g(s))=F_s(s)+k_{\mathrm B}T\ln|g'(s)|+C .
 
 ```math
 V(s)=\frac{k}{2}(s-s_0)^2,\qquad U'=U+V.
-\tag{12}
+\qquad\text{(12)}
 ```
 
 设 $s=6$ Å， $`s_0=5`$ Å， $k=2$ eV Å⁻²，则偏置能为 1 eV，沿距离方向的广义力为 −2 eV Å⁻¹。人给定的只是距离，程序却必须把力加到每一个原子上。由复合函数求导，
@@ -221,7 +221,7 @@ V(s)=\frac{k}{2}(s-s_0)^2,\qquad U'=U+V.
 ```math
 \mathbf f_i'=-\nabla_i U-\frac{dV}{ds}\nabla_i s,\qquad
 \nabla_i s=\frac{\mathbf R_i-\mathbf R_j}{s}.
-\tag{13}
+\qquad\text{(13)}
 ```
 
 如果两个 Pb 分别处在 $x=0,6$ Å，左边原子受力 +2 eV Å⁻¹，右边原子受力 −2 eV Å⁻¹，总力为零。交换原子编号，受力的物理方向保持不变。
@@ -231,7 +231,7 @@ V(s)=\frac{k}{2}(s-s_0)^2,\qquad U'=U+V.
 ```math
 \mathbf f_i^{\rm bias}=-\sum_{\alpha=1}^{d}
 \frac{\partial V}{\partial s_\alpha}\nabla_i s_\alpha .
-\tag{14}
+\qquad\text{(14)}
 ```
 
 后面 Deep-TDA 的本质作用之一，就是提供可以连续求导的 $`s_\alpha(\mathbf R)`$。
@@ -243,7 +243,7 @@ V(s)=\frac{k}{2}(s-s_0)^2,\qquad U'=U+V.
 ```math
 c(r)=\frac{1-(r/r_0)^6}{1-(r/r_0)^{12}}
 =\frac{1}{1+(r/r_0)^6}.
-\tag{15}
+\qquad\text{(15)}
 ```
 
 $`r=r_0`$ 处取约分后的连续极限 1/2。 $`r=2r_0`$ 时为 $1/65$。注意 $`r_0`$ 是半高位置，远处的原子仍有小的贡献。
@@ -254,7 +254,7 @@ $`r=r_0`$ 处取约分后的连续极限 1/2。 $`r=2r_0`$ 时为 $1/65$。注�
 C_a=\sum_j c(r_{aj}),\quad
 C_b=\sum_j c(r_{bj}),\quad
 B_{ab}=\sum_j c(r_{aj})c(r_{bj}).
-\tag{16}
+\qquad\text{(16)}
 ```
 
 > **算一遍**
@@ -284,7 +284,7 @@ B_{ab}=\sum_j c(r_{aj})c(r_{bj}).
 \mathbf n_*=\arg\min_{\mathbf n\in\mathbb Z^3}
 \lVert\Delta\mathbf R-\mathbf h\mathbf n\rVert,\qquad
 \mathbf m=\mathbf R_a+\frac{\Delta\mathbf R-\mathbf h\mathbf n_*}{2}.
-\tag{17}
+\qquad\text{(17)}
 ```
 
 正交晶胞可以分别对分数位移取整。强倾斜晶胞中逐分量取整未必给出最短距离。对固体还要先确定研究的是哪个周期像的层间连接。分别给两条 Pb–I 键找最近像，可能把两个不同的周期像误认为同一颗桥碘。
@@ -297,7 +297,7 @@ B_{ab}=\sum_j c(r_{aj})c(r_{bj}).
 
 ```math
 G(s;s_1)=w\exp\left[-\frac{(s-s_1)^2}{2\sigma^2}\right].
-\tag{18}
+\qquad\text{(18)}
 ```
 
 这里的 $`s_1`$ 是沉积瞬间的数值，沉积以后就固定在那个位置。对当前变量 $s$ 求导，
@@ -305,7 +305,7 @@ G(s;s_1)=w\exp\left[-\frac{(s-s_1)^2}{2\sigma^2}\right].
 ```math
 -\frac{\partial G}{\partial s}=
 \frac{w}{\sigma^2}(s-s_1)\exp\left[-\frac{(s-s_1)^2}{2\sigma^2}\right].
-\tag{19}
+\qquad\text{(19)}
 ```
 
 ![一个高斯的能量和偏置力，以及三个高斯叠加后的偏置](figures/force.png)
@@ -320,7 +320,7 @@ G(s;s_1)=w\exp\left[-\frac{(s-s_1)^2}{2\sigma^2}\right].
 V(\mathbf s,t)=\sum_{t_k<t}w_k
 \exp\left[-\frac12\sum_{\alpha=1}^d
 \frac{(s_\alpha-s_\alpha(t_k))^2}{\sigma_\alpha^2}\right].
-\tag{20}
+\qquad\text{(20)}
 ```
 
 对周期角度需要使用周期距离。179° 与 −179° 之间的差应为 2°。式（20）写的是固定宽度、对角协方差的理想高斯。具体程序可能使用截断和平移过的核，逐位重建时要读 `kerneltype`。
@@ -331,7 +331,7 @@ V(\mathbf s,t)=\sum_{t_k<t}w_k
 
 ```math
 V(s)=2e^{-s^2/2}+e^{-(s-2)^2/2}.
-\tag{21}
+\qquad\text{(21)}
 ```
 
 分别代入 $s=0,1,2$，得到 2.1353、1.8196、1.2707。它们就是第 3.1 节图 C 中标出的三个点。0 附近被访问两次，累积的偏置更高。第 3 个高斯也对第 1 个位置有贡献。由此可以理解，`HILLS` 中每一行描述一次沉积，`COLVAR` 里某一时刻的偏置包含此前许多行的贡献。
@@ -342,7 +342,7 @@ V(s)=2e^{-s^2/2}+e^{-(s-2)^2/2}.
 
 ```math
 P_V(z)=\frac{\int d\mathbf R\,\delta[z-s(\mathbf R)]e^{-\beta[U(\mathbf R)+V(s(\mathbf R))]}}{Z_V}.
-\tag{22}
+\qquad\text{(22)}
 ```
 
 δ 函数限定 $s(\mathbf R)=z$，因此可以把 $e^{-\beta V(z)}$ 移到积分外面，
@@ -350,14 +350,14 @@ P_V(z)=\frac{\int d\mathbf R\,\delta[z-s(\mathbf R)]e^{-\beta[U(\mathbf R)+V(s(\
 ```math
 P_V(z)=P_0(z)e^{-\beta V(z)}\frac{Z_0}{Z_V}
 \propto e^{-\beta[F(z)+V(z)]}.
-\tag{23}
+\qquad\text{(23)}
 ```
 
 假如各处最终被访问的频率相同，那么 $F+V$ 在已填充区域内近似为常数，即
 
 ```math
 F(z)\simeq -V(z,t)+C(t).
-\tag{24}
+\qquad\text{(24)}
 ```
 
 这里做了两个近似。一个是把随时间变化的偏置暂时看作静止，另一个是把沿 CV 的分布看成被填平了。普通 MetaD 始终沉积相同高度，高斯过高时，自由能估计会持续振荡。接下来改变高斯高度的给法。
@@ -371,7 +371,7 @@ F(z)\simeq -V(z,t)+C(t).
 ```math
 w_k=w_0\exp\left[-\frac{V(s(t_k),t_k^-)}{k_{\mathrm B}\Delta T}\right],\qquad
 \gamma=\frac{T+\Delta T}{T}.
-\tag{25}
+\qquad\text{(25)}
 ```
 
 $`t_k^-`$ 代表第 $k$ 个高斯尚未加入的时刻。若 $T=300$ K， $\gamma=10$，则 $\Delta T=2700$ K。温控器仍设为 300 K。当某处偏置已经达到 0.20 eV，新高斯的高度变为初始值的约 0.423 倍。若到了很少访问的位置，沉积高度又可能变大。
@@ -387,28 +387,28 @@ $`t_k^-`$ 代表第 $k$ 个高斯尚未加入的时刻。若 $T=300$ K， $\gamm
 &\propto\exp\left[-\frac{F(z)+V(z,t)}{k_{\mathrm B}T}
 -\frac{V(z,t)}{k_{\mathrm B}\Delta T}\right].
 \end{aligned}
-\tag{26}
+\qquad\text{(26)}
 ```
 
 当自由能的形状趋于稳定时，各个位置可以一起向上移动，但它们之间的高度差不再系统变化，即 $`\partial_t[V(z_1,t)-V(z_2,t)]\simeq0`$。把式（26）的对数乘以 $`-k_{\mathrm B}T`$，
 
 ```math
 F(z)+\left(1+\frac{T}{\Delta T}\right)V(z,t)=C(t).
-\tag{27}
+\qquad\text{(27)}
 ```
 
 利用 $\Delta T=(\gamma-1)T$ 得
 
 ```math
 \boxed{V(z,t)\simeq-\frac{\gamma-1}{\gamma}F(z)+C'(t)} .
-\tag{28}
+\qquad\text{(28)}
 ```
 
 将式（28）代回（23），空间无关项约去，得到
 
 ```math
 P_{\rm WT}(z)\propto e^{-\beta F(z)/\gamma}\propto P_0(z)^{1/\gamma}.
-\tag{29}
+\qquad\text{(29)}
 ```
 
 > **例**　无偏时 A、B 两个等宽区间的概率之比为 1024∶1。取 $\gamma=10$，理想的 WT 分布之比为 $1024^{1/10}:1=2:1$。原来很少访问的 B 变得容易访问，A 仍比 B 常见。
@@ -427,14 +427,14 @@ P_{\rm WT}(z)\propto e^{-\beta F(z)/\gamma}\propto P_0(z)^{1/\gamma}.
 
 ```math
 F(z)\simeq-\frac{\gamma}{\gamma-1}V(z,t)+C''(t).
-\tag{30}
+\qquad\text{(30)}
 ```
 
 在本文使用的 PLUMED 2.9 固定宽度 WT-MetaD 中，写入 `HILLS` 的高度采用了自由能估计对应的正核尺度。第一个高斯的实际高度是 0.005 eV，写到文件里是
 
 ```math
 0.005\times\frac{10}{9}=0.00555556\ {\rm eV}.
-\tag{31}
+\qquad\text{(31)}
 ```
 
 如果使用常规 `sum_hills` 已经得到自由能，再乘一次 $10/9$ 就重复修正了。要看实际负偏置，可研究 `--negbias` 选项。使用自适应高斯、混合重启或更换偏置因子时，需按对应版本和核的定义处理，不能只看某一列的列名。
@@ -530,7 +530,7 @@ PRINT ARG=d,m.bias,m.rct,m.rbias STRIDE=1 FILE=COLVAR
 
 ```math
 |f_{\max}|=\frac{w}{\sigma}e^{-1/2}.
-\tag{32}
+\qquad\text{(32)}
 ```
 
 若变量是神经网络输出，还要再乘网络对坐标的导数。对相同的输出宽度，不同模型施加的原子力可能相差两个数量级。
@@ -632,7 +632,7 @@ python well.py
 
 ```math
 P_V(A):P_V(B)=0.9e^{-\ln9}:0.1=1:1.
-\tag{33}
+\qquad\text{(33)}
 ```
 
 假设记录了 100 帧，两边各 50 帧。为了恢复无偏分布，每个 A 帧应计 9 票，每个 B 帧计 1 票。于是 $`P_0(A)=450/(450+50)=0.9`$。这就是重加权。正偏置抑制了 A 的访问，因此恢复时指数取正号。
@@ -646,7 +646,7 @@ P_V(A):P_V(B)=0.9e^{-\ln9}:0.1=1:1.
 {\int e^{-\beta(U+V)}e^{\beta V}d\mathbf R}\\[2pt]
 &=\frac{\langle A e^{\beta V}\rangle_V}{\langle e^{\beta V}\rangle_V}.
 \end{aligned}
-\tag{34}
+\qquad\text{(34)}
 ```
 
 这里 $A$ 可以是能量、距离，甚至可以是“这一帧的 Pb 是否五配位”对应的 0 或 1。运行 `python reweight.py` 可以核对式（33）和后面的有效样本量。
@@ -662,7 +662,7 @@ P_V(A):P_V(B)=0.9e^{-\ln9}:0.1=1:1.
 =e^{\beta V(z,t)}\frac{Z_{V_t}}{Z_0}
 =e^{\beta[V(z,t)-c(t)]},
 \quad c(t)=k_{\mathrm B}T\ln\frac{Z_0}{Z_{V_t}}.
-\tag{35}
+\qquad\text{(35)}
 ```
 
 若把偏置整体加 1 eV， $`Z_{V_t}`$ 乘上 $e^{-\beta}$（能量以 eV 计）， $c(t)$ 就相应增加 1 eV。于是偏置零点不再影响结果。
@@ -673,7 +673,7 @@ P_V(A):P_V(B)=0.9e^{-\ln9}:0.1=1:1.
 c(t)=k_{\mathrm B}T\ln
 \frac{\int dz\,e^{-\beta F(z)}}
 {\int dz\,e^{-\beta[F(z)+V(z,t)]}} .
-\tag{36}
+\qquad\text{(36)}
 ```
 
 代入式（30）的 WT 渐近估计，约去相同的常数，得到常用近似
@@ -682,7 +682,7 @@ c(t)=k_{\mathrm B}T\ln
 c(t)\simeq k_{\mathrm B}T\ln
 \frac{\int dz\,\exp[\beta\gamma V(z,t)/(\gamma-1)]}
 {\int dz\,\exp[\beta V(z,t)/(\gamma-1)]}.
-\tag{37}
+\qquad\text{(37)}
 ```
 
 这里分子的系数是 $\gamma/(\gamma-1)$，分母的是 $1/(\gamma-1)$。例如 $\gamma=10$、实际偏置为 0.09 eV，积分中该点对应的两个能量分别为 0.10 和 0.01 eV。若自己重建偏置时读到的已经是放大后的高斯，注意式（31）。
@@ -702,7 +702,7 @@ P_{ab}&=\frac{\sum_i w_i\,\mathbf 1_{ab}(N_i,D_i)}
 {\Delta N_a\Delta D_b\sum_iw_i},\\[2pt]
 F_{ab}&=-k_{\mathrm B}T\ln P_{ab}+C .
 \end{aligned}
-\tag{38}
+\qquad\text{(38)}
 ```
 
 $`\mathbf 1_{ab}`$ 称为指示函数，落在该格取 1，否则取 0。减去共同最大值只是防止指数溢出。若逐个格子各减各的最大值，最后必须补回去。否则高低不同的盆地会被人为拉平。
@@ -734,7 +734,7 @@ def project(N, D, rbias, n_edges, d_edges, T=300):
 
 ```math
 n_{\rm eff}=\frac{(\sum_i w_i)^2}{\sum_i w_i^2}.
-\tag{39}
+\qquad\text{(39)}
 ```
 
 等权 100 帧得到 100，上述极端情形约为 1.02。式（33）中 50 个权重 9 和 50 个权重 1 得到 $500^2/4100=60.98$。它没有扣除相邻帧的时间自相关。把每一帧都复制十遍会令式（39）变大十倍，真实信息量却没有增加。
@@ -747,7 +747,7 @@ n_{\rm eff}=\frac{(\sum_i w_i)^2}{\sum_i w_i^2}.
 
 ```math
 F_x(x)=-k_{\mathrm B}T\ln\int dy\,e^{-\beta F(x,y)}+C.
-\tag{40}
+\qquad\text{(40)}
 ```
 
 - 固定 $`y=y_0`$ 画一条线叫截面。例如只看 $D=5$ Å 的构型。
@@ -823,7 +823,7 @@ python hidden.py
 u_i&=\min\left(1,\max\left(0,\frac{r_i-r_1}{r_2-r_1}\right)\right),\\[2pt]
 N&=\sum_i(1-u_i)^2(1+2u_i).
 \end{aligned}
-\tag{41}
+\qquad\text{(41)}
 ```
 
 例如取 $`r_1=2.80`$ Å， $`r_2=3.25`$ Å。三个 I 到中点的距离为 2.6、3.025、3.4 Å，贡献依次为 1、0.5、0，总计为 1.5。将多项式展开后求导得到 $6u(u-1)$，两端导数均为零。阈值要根据目标体系的几何分布选择。
@@ -849,7 +849,7 @@ N&=\sum_i(1-u_i)^2(1+2u_i).
 ```math
 F_*=\min_{\pi:A\to B}\max_{i\in\pi}F_i,\qquad
 \Delta F^\ddagger_{A\to B}=F_*-F_A .
-\tag{42}
+\qquad\text{(42)}
 ```
 
 假设两条候选路径从 0.10 eV 出发，分别经过 (0.22, 0.37, 0.14) 和 (0.24, 0.26, 0.25, 0.14) eV。第二条路稍长，但最高点较低。正向势垒为 0.16 eV，反向为 0.12 eV。这里优化的是最大值，不能把沿途所有格子的能量相加。
